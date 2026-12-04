@@ -35,6 +35,8 @@ Jeśli zmiana dotyczy nagłówka/stopki (np. telefon), najwygodniej zmienić ją
 (zmienne TEL, MAIL, ADR1 na górze) i uruchomić `python3 build.py` – wygeneruje wszystkie strony od nowa
 (do folderu `site/` obok skryptu; skopiuj pliki HTML na miejsce).
 
+**Po zmianie CSS lub JS** uruchom `python3 build.py` – linki dostaną nowy numer wersji (`?v=...`), inaczej przeglądarki pokażą starą wersję (hosting trzyma CSS/JS w pamięci przez rok).
+
 **Zmienić zdjęcie na stronie głównej** – w `index.html` podmień nazwę pliku w `src="img/..."`.
 
 **Formularz kontaktowy** – nie wymaga serwera: po kliknięciu „Wyślij zapytanie” otwiera program pocztowy gościa
