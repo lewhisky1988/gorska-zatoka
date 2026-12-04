@@ -257,6 +257,12 @@ p{margin:0 0 1em}
   .menu a{font-family:var(--serif);font-size:1.7rem;padding:10px 24px}
   .nav-open .menu{opacity:1;pointer-events:auto}
   .burger{display:block;position:relative;z-index:70}
+  /* Na telefonie przyklejony pasek bez rozmycia i animacji przesunięcia – inaczej
+     menu na pełny ekran zamyka się w wysokości paska (backdrop-filter/transform). */
+  .site-header.is-solid{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(17,22,19,.97);animation:none}
+  .nav-open .site-header{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .site-header .logo img,.site-header.is-solid .logo img{height:38px}
+  .site-header,.site-header.is-solid{padding:14px 0}
   .nav-cta{display:none}
   .split,.duo,.contact-grid,.block{grid-template-columns:1fr;gap:26px}
   .block.rev .block-img{order:0}
