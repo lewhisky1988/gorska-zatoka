@@ -7,7 +7,19 @@ Uruchom:  python3 build.py   (zapisuje do folderu site/)
 """
 import os
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
+HERE = os.path.dirname(os.path.abspath(__file__))
+# W repozytorium (css/ obok skryptu) strony powstają na miejscu; inaczej w folderze site/.
+OUT = HERE if os.path.isdir(os.path.join(HERE, "css")) else os.path.join(HERE, "site")
+
+def ver(rel):
+    """Krótki skrót zawartości pliku – dopisywany do linku (?v=...), żeby przeglądarki
+    nie trzymały starej wersji CSS/JS (hosting ustawia cache na rok)."""
+    import hashlib
+    try:
+        with open(os.path.join(OUT, rel), "rb") as f:
+            return hashlib.md5(f.read()).hexdigest()[:8]
+    except OSError:
+        return "1"
 
 TEL = "667 704 872"
 TEL_LINK = "+48667704872"
@@ -95,7 +107,7 @@ def page(key, p, title, desc, body, path, og_img="img/z-gory.jpg"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
-<link rel="stylesheet" href="{p}css/style.css">
+<link rel="stylesheet" href="{p}css/style.css?v={ver("css/style.css")}">
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
@@ -135,8 +147,8 @@ def page(key, p, title, desc, body, path, og_img="img/z-gory.jpg"):
   <button class="lb-btn lb-next" aria-label="Następne">›</button>
   <figcaption></figcaption>
 </div>
-{'<script src="' + p + 'js/galeria-dane.js"></script>' if key == "galeria" else ""}
-<script src="{p}js/main.js"></script>
+{'<script src="' + p + 'js/galeria-dane.js?v=' + ver('js/galeria-dane.js') + '"></script>' if key == "galeria" else ""}
+<script src="{p}js/main.js?v={ver("js/main.js")}"></script>
 </body>
 </html>
 '''
