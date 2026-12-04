@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gorskazatoka.pl/sitemap.xml

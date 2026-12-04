@@ -1,0 +1,5 @@
+site/
+_robocze/
+__pycache__/
+.DS_Store
+*~
