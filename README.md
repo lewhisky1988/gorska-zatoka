@@ -47,8 +47,8 @@ Linki prowadzą do folderów (`nasza-oferta/`), dlatego do podglądu na komputer
 
 ## Wdrożenie (automatyczne)
 
-Każde scalenie pull requesta do `main` wgrywa stronę przez SFTP na
-https://grzegorzlewicki.pl/gorskazatoka/ (workflow `.github/workflows/wdroz-ftp.yml`).
-Sekrety repo: `FTP_SERWER`, `FTP_LOGIN`, `FTP_HASLO` (te same co w kd-planer),
-`FTP_FOLDER` (np. `public_html/gorskazatoka/`), opcjonalnie `FTP_PORT`.
-Ręcznie: Actions → „Wgraj na serwer FTP” → Run workflow (domyślnie tylko próba).
+Strona jest wgrywana przez SFTP na https://grzegorzlewicki.pl/gorskazatoka/ przez workflow
+„Wgraj Górską Zatokę” w repo **kd-planer** (tam są sekrety FTP). Folder docelowy leży obok planera.
+- Od razu po scaleniu PR: kd-planer → Actions → „Wgraj Górską Zatokę” → Run workflow.
+- Samo: co godzinę w ciągu dnia sprawdza, czy w `main` jest nowa wersja (plik `.wdrozona-wersja` na serwerze).
+Na serwerze nic nie jest usuwane. To repo musi być publiczne, żeby kd-planer mógł je pobrać.
