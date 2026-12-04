@@ -44,3 +44,11 @@ z gotową wiadomością na adres z atrybutu `data-mail` w `kontakt/index.html`.
 
 Linki prowadzą do folderów (`nasza-oferta/`), dlatego do podglądu na komputerze uruchom w tym folderze:
 `python3 -m http.server` i otwórz http://localhost:8000
+
+## Wdrożenie (automatyczne)
+
+Każde scalenie pull requesta do `main` wgrywa stronę przez SFTP na
+https://grzegorzlewicki.pl/gorskazatoka/ (workflow `.github/workflows/wdroz-ftp.yml`).
+Sekrety repo: `FTP_SERWER`, `FTP_LOGIN`, `FTP_HASLO` (te same co w kd-planer),
+`FTP_FOLDER` (np. `public_html/gorskazatoka/`), opcjonalnie `FTP_PORT`.
+Ręcznie: Actions → „Wgraj na serwer FTP” → Run workflow (domyślnie tylko próba).
