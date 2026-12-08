@@ -101,9 +101,9 @@ def page(key, p, title, desc, body, path, og_img="img/z-gory.jpg"):
 <meta property="og:image" content="{DOMAIN}/{og_img}">
 <meta property="og:url" content="{DOMAIN}/{path}">
 <meta name="theme-color" content="#191200">
-<link rel="icon" href="{p}favicon.ico" sizes="any">
-<link rel="icon" href="{p}img/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
+<link rel="icon" href="{p}favicon.ico?v=2" sizes="any">
+<link rel="icon" href="{p}img/favicon-32-bursztyn.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="{p}img/apple-touch-icon-bursztyn.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500;600&display=swap&subset=latin-ext" rel="stylesheet">
@@ -113,7 +113,7 @@ def page(key, p, title, desc, body, path, og_img="img/z-gory.jpg"):
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="logo" href="{p}./"><img src="{p}img/logo-gorska-zatoka-jasne.png" width="950" height="201" alt="Górska Zatoka – Twoja przystań w sercu gór"></a>
+    <a class="logo" href="{p}./"><img src="{p}img/logo-gorska-zatoka-bursztyn.png" width="950" height="201" alt="Górska Zatoka – Twoja przystań w sercu gór"></a>
     <nav aria-label="Menu główne"><ul class="menu">{menu}</ul></nav>
     <a class="btn btn--solid nav-cta" href="{p}kontakt/">Zarezerwuj pobyt</a>
     <button class="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
@@ -126,7 +126,7 @@ def page(key, p, title, desc, body, path, og_img="img/z-gory.jpg"):
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo logo--foot" href="{p}./"><img src="{p}img/logo-gorska-zatoka-jasne.png" width="950" height="201" alt="Górska Zatoka – Twoja przystań w sercu gór" loading="lazy"></a>
+        <a class="logo logo--foot" href="{p}./"><img src="{p}img/logo-gorska-zatoka-bursztyn.png" width="950" height="201" alt="Górska Zatoka – Twoja przystań w sercu gór" loading="lazy"></a>
         <p style="margin-top:18px">Trzy całoroczne domki nad stawem w Starym Gierałtowie, w otoczeniu Gór Złotych, Gór Bialskich i Masywu Śnieżnika.</p>
       </div>
       <div><h4>Strona</h4><ul>{"".join(f'<li><a href="{p}{h or "./"}">{t}</a></li>' for h, t, k in NAV)}</ul></div>
