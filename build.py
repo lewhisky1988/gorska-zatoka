@@ -290,7 +290,7 @@ def home():
       <a class="tile t-c reveal" href="img/plac-zabaw-2.jpg" data-lightbox><img src="img/thumbs/plac-zabaw-2.jpg" alt="Plac zabaw" loading="lazy"><span>Dwa place zabaw</span></a>
       <a class="tile t-d reveal" href="img/wiata-grillowa.jpg" data-lightbox><img src="img/thumbs/wiata-grillowa.jpg" alt="Wiata grillowa" loading="lazy"><span>Wiata grillowa</span></a>
       <a class="tile t-e reveal" href="img/gra-na-boisku.jpg" data-lightbox><img src="img/thumbs/gra-na-boisku.jpg" alt="Boisko" loading="lazy" style="object-position:50% 60%"><span>Boisko</span></a>
-      <a class="tile t-f reveal" href="img/balia-ognisko.jpg" data-lightbox><img src="img/thumbs/balia-ognisko.jpg" alt="Balia i miejsce na ognisko" loading="lazy"><span>Balie i ogniska</span></a>
+      <a class="tile t-f reveal" href="img/ognisko-zima.jpg" data-lightbox><img src="img/thumbs/ognisko-zima.jpg" alt="Balia i ognisko przy domku zimą" loading="lazy"><span>Balie i ogniska</span></a>
       <a class="tile t-g reveal" href="img/lodka-staw.jpg" data-lightbox><img src="img/thumbs/lodka-staw.jpg" alt="Wędkowanie z łódki" loading="lazy" style="object-position:50% 70%"><span>Wędkowanie</span></a>
     </div>
   </div>
@@ -362,7 +362,7 @@ def oferta():
         <p>Przy każdym domku znajduje się balia ogrodowa na wyłączność oraz miejsce na ognisko. To idealne warunki do długich rozmów, wspólnych wieczorów i odpoczynku na świeżym powietrzu, niezależnie od pory roku.</p>
         <span class="note">Korzystanie z balii oraz miejsca na ognisko jest wliczone w cenę pobytu.</span>
       </div>
-      <a class="block-img wide" href="{p}img/balia-ognisko.jpg" data-lightbox><img src="{p}img/balia-ognisko.jpg" alt="Domek z balią i miejscem na ognisko" loading="lazy"></a>
+      <a class="block-img wide" href="{p}img/ognisko-zima.jpg" data-lightbox><img src="{p}img/ognisko-zima.jpg" alt="Gorąca balia i ognisko przy domku zimą" loading="lazy" style="object-position:50% 55%"></a>
     </div>
 
     <div class="block rev reveal">
@@ -392,7 +392,7 @@ def oferta():
 '''
     return page("oferta", p, "Nasza oferta — domki 6- i 12-osobowe z balią | Górska Zatoka",
                 "Dwa domki 6-osobowe i domek 12-osobowy nad stawem w Starym Gierałtowie. Prywatna balia i ognisko w cenie, łódka, rowerki wodne, place zabaw.",
-                body, "nasza-oferta/", "img/balia-ognisko.jpg")
+                body, "nasza-oferta/", "img/ognisko-zima.jpg")
 
 # =====================================================================
 # GALERIA
