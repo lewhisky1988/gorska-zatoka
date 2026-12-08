@@ -174,14 +174,14 @@ def home():
     body = f'''
 <section class="hero">
   <div class="hero-bg">
-    <img class="is-active" src="img/nocne-niebo.jpg" alt="Oświetlony domek Górskiej Zatoki pod rozgwieżdżonym niebem">
+    <img class="is-active" src="img/panorama-lato.jpg" alt="Górska Zatoka latem — staw, wiata i góry">
+    <img src="img/otoczenie-duzego-domku.jpg" alt="Zielony ogród i staw przy dużym domku" loading="lazy">
     <img src="img/z-gory.jpg" alt="Górska Zatoka z lotu ptaka — domki nad stawem" loading="lazy">
-    <img src="img/maly-domek-jesien.jpg" alt="Domek nad stawem jesienią" loading="lazy">
-    <img src="img/z-gory-zima.jpg" alt="Domki zimą z lotu ptaka" loading="lazy">
+    <img src="img/wiata-grillowa-zima.jpg" alt="Słoneczna zima nad zamarzniętym stawem" loading="lazy">
   </div>
   <div class="wrap hero-inner">
     <h1>Twoja przystań w sercu gór</h1>
-    <p class="hero-lead">Trzy całoroczne domki nad stawem w Starym Gierałtowie — z prywatną balią, ogniskiem i lasem tuż za progiem.</p>
+    <p class="hero-lead">Trzy całoroczne domki nad stawem w Starym Gierałtowie — z prywatną balią, ogniskiem i lasem tuż za rogiem.</p>
     <div class="hero-bottom">
       <ul class="hero-feats">
         <li>{ic("tub")}Balia przy każdym domku</li>
@@ -190,7 +190,7 @@ def home():
         <li>{ic("snow")}Otwarte cały rok</li>
       </ul>
       <a class="feat-card" href="nasza-oferta/">
-        <img src="img/thumbs/duzy-domek-zima.jpg" alt="">
+        <img src="img/thumbs/duzy-domek.jpg" alt="">
         <span><small>Dla dużej grupy</small><b>Domek 12-osobowy</b><span class="loc">Stary Gierałtów, Sudety</span></span>
         <span class="arr">{ARR}</span>
       </a>
@@ -227,8 +227,8 @@ def home():
         <li><span class="ic">{ic("heart")}</span><div><b>Miejsce do bycia razem</b><p>Do 24 osób na miejscu — idealnie na rodzinne wakacje, wyjazd z przyjaciółmi czy kilka rodzin naraz.</p></div></li>
       </ul>
     </div>
-    <a class="photo reveal" href="img/maly-domek-jesien.jpg" data-lightbox>
-      <img src="img/maly-domek-jesien.jpg" alt="Domek Górskiej Zatoki nad stawem jesienią" loading="lazy">
+    <a class="photo reveal" href="img/brzeg-przy-duzym.jpg" data-lightbox>
+      <img src="img/brzeg-przy-duzym.jpg" alt="Brzeg stawu przy dużym domku jesienią" loading="lazy">
     </a>
   </div>
 </section>
@@ -241,7 +241,7 @@ def home():
     </div>
     <div class="houses">
       <article class="house reveal">
-        <div class="house-img"><img src="img/maly-domek-taras.jpg" alt="Taras domku z widokiem na staw" loading="lazy"><span class="house-badge">2 domki</span></div>
+        <div class="house-img"><img src="img/domki-nad-stawem-lato.jpg" alt="Domki 6-osobowe nad stawem latem" loading="lazy"><span class="house-badge">2 domki</span></div>
         <div class="house-body">
           <h3>Domki 6-osobowe</h3>
           <p>Dwa przytulne domki z tarasem z widokiem na staw i góry, w pełni wyposażoną kuchnią i własną balią.</p>
@@ -249,7 +249,7 @@ def home():
         </div>
       </article>
       <article class="house reveal">
-        <div class="house-img"><img src="img/duzy-domek-zima.jpg" alt="Duży domek zimą" loading="lazy" style="object-position:50% 40%"><span class="house-badge">1 domek</span></div>
+        <div class="house-img"><img src="img/duzy-domek.jpg" alt="Duży domek 12-osobowy latem" loading="lazy" style="object-position:50% 45%"><span class="house-badge">1 domek</span></div>
         <div class="house-body">
           <h3>Domek 12-osobowy</h3>
           <p>Przestronny domek dla większej rodziny lub paczki przyjaciół — dużo miejsca przy wspólnym stole i własna balia.</p>
@@ -287,7 +287,7 @@ def home():
     <div class="tiles">
       <a class="tile t-a reveal" href="img/z-gory.jpg" data-lightbox><img src="img/thumbs/z-gory.jpg" alt="Staw z pomostami z lotu ptaka" loading="lazy"><span>Staw z pomostami</span></a>
       <a class="tile t-b reveal" href="img/rowerek-staw.jpg" data-lightbox><img src="img/thumbs/rowerek-staw.jpg" alt="Rowerek wodny na stawie" loading="lazy" style="object-position:50% 38%"><span>Łódka i rowerki wodne</span></a>
-      <a class="tile t-c reveal" href="img/plac-zabaw.jpg" data-lightbox><img src="img/thumbs/plac-zabaw.jpg" alt="Plac zabaw" loading="lazy"><span>Dwa place zabaw</span></a>
+      <a class="tile t-c reveal" href="img/plac-zabaw-2.jpg" data-lightbox><img src="img/thumbs/plac-zabaw-2.jpg" alt="Plac zabaw" loading="lazy"><span>Dwa place zabaw</span></a>
       <a class="tile t-d reveal" href="img/wiata-grillowa.jpg" data-lightbox><img src="img/thumbs/wiata-grillowa.jpg" alt="Wiata grillowa" loading="lazy"><span>Wiata grillowa</span></a>
       <a class="tile t-e reveal" href="img/gra-na-boisku.jpg" data-lightbox><img src="img/thumbs/gra-na-boisku.jpg" alt="Boisko" loading="lazy" style="object-position:50% 60%"><span>Boisko</span></a>
       <a class="tile t-f reveal" href="img/balia-ognisko.jpg" data-lightbox><img src="img/thumbs/balia-ognisko.jpg" alt="Balia i miejsce na ognisko" loading="lazy"><span>Balie i ogniska</span></a>
@@ -304,8 +304,8 @@ def home():
     </div>
     <div class="seasons">
       <div class="season reveal"><img src="img/thumbs/balon-nad-stawem.jpg" alt="Lato nad stawem" loading="lazy"><div><b>Lato</b><p>Staw, łódka, rowerki wodne i długie wieczory przy ognisku.</p></div></div>
-      <div class="season reveal"><img src="img/thumbs/staw-jesien.jpg" alt="Jesień nad stawem" loading="lazy"><div><b>Jesień</b><p>Złote lasy i górskie szlaki bez tłumów.</p></div></div>
-      <div class="season reveal"><img src="img/thumbs/domki-zima.jpg" alt="Zima w Górskiej Zatoce" loading="lazy"><div><b>Zima</b><p>Stoki Czarnej Góry, biegówki i gorąca balia po powrocie.</p></div></div>
+      <div class="season reveal"><img src="img/thumbs/domki-kwiaty.jpg" alt="Jesień w Górskiej Zatoce" loading="lazy"><div><b>Jesień</b><p>Złote lasy i górskie szlaki bez tłumów.</p></div></div>
+      <div class="season reveal"><img src="img/thumbs/wiata-grillowa-zima.jpg" alt="Zima w Górskiej Zatoce" loading="lazy"><div><b>Zima</b><p>Stoki Czarnej Góry, biegówki i gorąca balia po powrocie.</p></div></div>
       <div class="season reveal"><img src="img/thumbs/swieta.jpg" alt="Święta w domku" loading="lazy"><div><b>Święta</b><p>Rodzinne chwile w ciepłym, drewnianym wnętrzu.</p></div></div>
     </div>
   </div>
@@ -351,7 +351,7 @@ def oferta():
         <p>Łącznie możemy gościć aż 24 osoby, dlatego Górska Zatoka doskonale sprawdzi się podczas rodzinnych wakacji, weekendów z przyjaciółmi czy wspólnych wyjazdów kilku rodzin.</p>
         <p>Przytulne wnętrza, naturalne drewno, przestrzeń do wspólnego spędzania czasu oraz bliskość przyrody pozwolą Ci poczuć się swobodnie i odpocząć na własnych zasadach.</p>
       </div>
-      <a class="block-img wide" href="{p}img/maly-f-jadalnia.jpg" data-lightbox><img src="{p}img/maly-f-jadalnia.jpg" alt="Drewniane wnętrze domku z salonem i jadalnią" loading="lazy"></a>
+      <a class="block-img wide" href="{p}img/salon-maly-f.jpg" data-lightbox><img src="{p}img/salon-maly-f.jpg" alt="Drewniane wnętrze domku z salonem i jadalnią" loading="lazy"></a>
     </div>
 
     <div class="block reveal">
@@ -402,7 +402,7 @@ def galeria():
     cats = [("wszystkie", "Wszystkie"), ("domki", "Domki"), ("wnetrza", "Wnętrza"),
             ("teren", "Staw i teren"), ("zima", "Zima"), ("chwile", "Chwile")]
     filt = "".join(f'<button type="button" data-kat="{k}" aria-pressed="{"true" if k == "wszystkie" else "false"}">{t}</button>' for k, t in cats)
-    body = page_hero(p, "staw-jesien.jpg", "Galeria zdjęć", "Zobacz Górską Zatokę",
+    body = page_hero(p, "staw-z-gory-lato.jpg", "Galeria zdjęć", "Zobacz Górską Zatokę",
                      "Domki, wnętrza, staw i okolica — o każdej porze roku. Kliknij zdjęcie, aby je powiększyć.") + f'''
 <section class="section">
   <div class="wrap">
@@ -482,7 +482,7 @@ def atrakcje():
              "<strong>Lokalne trasy rowerowe</strong> – spokojniejsze wycieczki przez Stary i Nowy Gierałtów, Bielice oraz okoliczne górskie doliny."])}
         <p>Niezależnie od tego, czy wybierasz rower górski, elektryczny, czy preferujesz rekreacyjną jazdę, w naszej okolicy nie zabraknie inspiracji na kolejne wyprawy.</p>
       </div>
-      <a class="block-img" href="{p}img/staw-jesien.jpg" data-lightbox><img src="{p}img/staw-jesien.jpg" alt="Jesienna okolica stawu" loading="lazy"></a>
+      <a class="block-img" href="{p}img/lezak-nad-stawem.jpg" data-lightbox><img src="{p}img/lezak-nad-stawem.jpg" alt="Leżak nad stawem latem" loading="lazy"></a>
     </div>
 
     <div class="block reveal">
@@ -497,7 +497,7 @@ def atrakcje():
              "<strong>Zimowe wędrówki, sanki i skitury</strong> – dla wszystkich, którzy chcą odkrywać góry również poza stokami narciarskimi."])}
         <p>A po dniu spędzonym na śniegu? Powrót do przytulnego domku i rozgrzewająca kąpiel w prywatnej balii to idealne zakończenie zimowej przygody.</p>
       </div>
-      <a class="block-img" href="{p}img/domki-zima.jpg" data-lightbox><img src="{p}img/domki-zima.jpg" alt="Domki zimą" loading="lazy"></a>
+      <a class="block-img" href="{p}img/male-domki-zima.jpg" data-lightbox><img src="{p}img/male-domki-zima.jpg" alt="Domki zimą w słońcu" loading="lazy"></a>
     </div>
   </div>
 </section>
@@ -524,7 +524,7 @@ def atrakcje():
              "<strong>Ogród Bajek w Międzygórzu</strong> – urokliwe miejsce pełne drewnianych postaci i bajkowych motywów."])}
         <p>A jeśli któregoś dnia nie będziecie mieli ochoty na wycieczkę, również na terenie Górskiej Zatoki czekają na Was place zabaw, boisko, łódka, tratwy, rowerki wodne i wiele przestrzeni do wspólnego spędzania czasu.</p>
       </div>
-      <a class="block-img" href="{p}img/plac-zabaw.jpg" data-lightbox><img src="{p}img/plac-zabaw.jpg" alt="Plac zabaw w Górskiej Zatoce" loading="lazy"></a>
+      <a class="block-img" href="{p}img/plac-zabaw-2.jpg" data-lightbox><img src="{p}img/plac-zabaw-2.jpg" alt="Plac zabaw w Górskiej Zatoce" loading="lazy"></a>
     </div>
 
     <div class="block reveal">
@@ -560,7 +560,7 @@ def atrakcje():
 # =====================================================================
 def kontakt():
     p = "../"
-    body = page_hero(p, "nocne-niebo.jpg", "Kontakt", "Zaplanuj swój pobyt",
+    body = page_hero(p, "otoczenie-duzego-domku.jpg", "Kontakt", "Zaplanuj swój pobyt",
                      "Skontaktuj się z nami, aby sprawdzić dostępność domków i poznać szczegóły oferty.") + f'''
 <section class="section">
   <div class="wrap contact-grid">
@@ -605,7 +605,7 @@ def kontakt():
 '''
     return page("kontakt", p, "Kontakt i rezerwacja | Górska Zatoka — Stary Gierałtów",
                 "Zarezerwuj domek w Górskiej Zatoce: tel. 667 704 872, gorskazatoka57550@gmail.com. Stary Gierałtów 6 e, f, g, 57-550 Stronie Śląskie.",
-                body, "kontakt/", "img/nocne-niebo.jpg")
+                body, "kontakt/", "img/otoczenie-duzego-domku.jpg")
 
 
 def write(rel, html):
