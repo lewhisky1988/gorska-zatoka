@@ -100,7 +100,7 @@ def page(key, p, title, desc, body, path, og_img="img/z-gory.jpg"):
 <meta property="og:description" content="{desc}">
 <meta property="og:image" content="{DOMAIN}/{og_img}">
 <meta property="og:url" content="{DOMAIN}/{path}">
-<meta name="theme-color" content="#111613">
+<meta name="theme-color" content="#191200">
 <link rel="icon" href="{p}favicon.ico" sizes="any">
 <link rel="icon" href="{p}img/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{p}img/apple-touch-icon.png">
