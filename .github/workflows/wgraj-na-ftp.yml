@@ -1,0 +1,141 @@
+# Wgrywa stronę Górska Zatoka na serwer gorskazatoka.pl (tak jak montfree: nowa strona w public_html,
+# stary WordPress przeniesiony do public_html/stary-wp/).
+# Uruchamia się po każdym pushu na main (= po scaleniu pull requesta) oraz ręcznie:
+#   Actions > Wgraj stronę na FTP > Run workflow
+#
+# Sekrety (Settings > Secrets and variables > Actions):
+#   FTP_SERWER  – adres serwera (bez ftp://)
+#   FTP_LOGIN   – login
+#   FTP_HASLO   – hasło
+# Opcjonalne:
+#   FTP_FOLDER  – katalog strony na serwerze (domyślnie public_html/)
+#   FTP_PORT    – port, jeśli niestandardowy
+# Protokół (SFTP, FTPS albo FTP) wykrywa się sam.
+#
+# Stary WordPress: dopóki w katalogu strony jest wp-config.php, nowa strona NIE jest wgrywana.
+# Przenosi się go ręcznym uruchomieniem z zaznaczonym „Przenieś starego WordPressa” (najpierw z „Tylko próba”).
+# Pliki są tylko przenoszone (zmiana nazwy na serwerze); nic nie jest kasowane – ani przy przenoszeniu, ani przy wgrywaniu.
+
+name: Wgraj stronę na FTP
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      proba:
+        description: "Tylko próba – pokaż, co by się stało, niczego nie zmieniaj na serwerze"
+        type: boolean
+        default: false
+      przenies_wordpress:
+        description: "Przenieś starego WordPressa z public_html do public_html/stary-wp/"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FTP_SERWER: ${{ secrets.FTP_SERWER || secrets.FTP_SERVER }}
+      FTP_LOGIN: ${{ secrets.FTP_LOGIN || secrets.FTP_USERNAME }}
+      LFTP_PASSWORD: ${{ secrets.FTP_HASLO || secrets.FTP_PASSWORD }}
+      RAW_DIR: ${{ secrets.FTP_FOLDER || secrets.FTP_DIR }}
+      RAW_PORT: ${{ secrets.FTP_PORT }}
+      PROBA: ${{ github.event_name == 'workflow_dispatch' && inputs.proba || false }}
+      PRZENIES: ${{ github.event_name == 'workflow_dispatch' && inputs.przenies_wordpress || false }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Sprawdź JavaScript i strony
+        run: |
+          node --check js/main.js && node --check js/galeria-dane.js || { echo "::error::Błąd w JavaScript – nic nie zostało wgrane."; exit 1; }
+          for f in index.html nasza-oferta/index.html galeria-zdjec/index.html atrakcje/index.html kontakt/index.html serwer/htaccess; do
+            [ -s "$f" ] || { echo "::error::Brak pliku $f – nic nie zostało wgrane."; exit 1; }
+          done
+
+      - name: Przygotuj pliki strony
+        run: |
+          mkdir -p _wdroz
+          rsync -a --exclude '.git*' --exclude '.github/' --exclude '_wdroz/' --exclude 'serwer/' \
+            --exclude 'README.md' --exclude 'CLAUDE.md' --exclude 'build.py' --exclude 'site/' \
+            --exclude '_robocze/' --exclude '*~' --exclude '.DS_Store' ./ _wdroz/
+          cp serwer/htaccess _wdroz/.htaccess
+          echo "Do wgrania: $(cd _wdroz && find . -type f | wc -l) plików"
+
+      - name: Połącz z serwerem
+        run: |
+          for s in FTP_SERWER FTP_LOGIN LFTP_PASSWORD; do
+            [ -n "${!s}" ] || { echo "::error::Brak sekretu $s (FTP_SERWER / FTP_LOGIN / FTP_HASLO)."; exit 1; }
+          done
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+          host="$(printf '%s' "$FTP_SERWER" | tr -d '[:space:]')"
+          host="${host#*://}"; host="${host##*@}"; host="${host%%/*}"; host="${host%%:*}"
+          getent hosts "$host" >/dev/null || { echo "::error::Nie mogę znaleźć serwera z sekretu FTP_SERWER (${#host} znaków)."; exit 1; }
+          echo "::add-mask::$host"
+          dir="$(printf '%s' "$RAW_DIR" | tr -d '\r\n')"; [ -z "$dir" ] && dir="public_html/"
+          case "$dir" in */) ;; *) dir="$dir/";; esac
+          [ "$dir" = "./" ] && dir=""
+          port="$(printf '%s' "$RAW_PORT" | tr -d '[:space:]')"
+          found=""
+          for proto in sftp ftps ftp; do
+            case "$proto" in
+              sftp) url="sftp://$host"; p="${port:-22}"; set_="set sftp:auto-confirm yes;";;
+              ftps) url="ftp://$host";  p="${port:-21}"; set_="set ftp:ssl-force yes; set ftp:ssl-protect-data yes; set ssl:verify-certificate no;";;
+              ftp)  url="ftp://$host";  p="${port:-21}"; set_="set ftp:ssl-allow no;";;
+            esac
+            if out="$(lftp --env-password -u "$FTP_LOGIN" -p "$p" "$url" -e "$set_ set net:timeout 15; set net:max-retries 1; set net:reconnect-interval-base 2; cls -1a; bye" 2>&1)"; then
+              found="$proto"; break
+            fi
+            echo "Protokół $proto: nie działa."
+          done
+          [ -n "$found" ] || { echo "::error::Nie udało się zalogować (SFTP, FTPS ani FTP). Sprawdź login i hasło."; exit 1; }
+          echo "Połączono przez $found (port $p)."
+          echo "Katalog po zalogowaniu:"; printf '%s\n' "$out" | sed 's/^/  /'
+          { echo "LFTP_URL=$url"; echo "LFTP_PORT=$p"; echo "LFTP_SET=$set_ set net:timeout 30; set net:max-retries 3;"; echo "CEL=$dir"; } >> "$GITHUB_ENV"
+          echo "Katalog strony: ${dir:-(katalog po zalogowaniu)}"
+
+      - name: Sprawdź katalog strony / przenieś starego WordPressa
+        run: |
+          D="$CEL"
+          if ! lista="$(lftp --env-password -u "$FTP_LOGIN" -p "$LFTP_PORT" "$LFTP_URL" -e "$LFTP_SET cls -1a '${D:-.}'; bye")"; then
+            echo "::error::Nie ma katalogu '$D' na serwerze. Ustaw sekret FTP_FOLDER na właściwy katalog strony (zawartość katalogu po zalogowaniu jest w kroku wyżej)."
+            exit 1
+          fi
+          lista="$(printf '%s\n' "$lista" | sed 's#/$##; s#^.*/##' | grep -v '^\.\{1,2\}$' || true)"
+          echo "Zawartość katalogu strony:"; printf '  %s\n' $lista
+          if ! printf '%s\n' "$lista" | grep -qx 'wp-config.php'; then
+            echo "W katalogu strony nie ma WordPressa – można wgrywać."
+            echo "MOZNA_WGRAC=tak" >> "$GITHUB_ENV"; exit 0
+          fi
+          if [ "$PRZENIES" != "true" ]; then
+            echo "::error::W katalogu strony nadal jest stary WordPress (wp-config.php). Uruchom ręcznie z zaznaczonym „Przenieś starego WordPressa”."
+            exit 1
+          fi
+          cmds="mkdir -p -f '${D}stary-wp';"
+          for e in $lista; do
+            case "$e" in stary-wp|.well-known|cgi-bin) continue;; esac
+            cmds="$cmds mv '${D}$e' '${D}stary-wp/$e';"
+          done
+          echo "Plan przeniesienia do ${D}stary-wp/:"; printf '%s\n' "$cmds" | tr ';' '\n' | sed '/^ *$/d; s/^ */  /'
+          if [ "$PROBA" = "true" ]; then echo "To była tylko próba – nic nie zostało przeniesione."; echo "MOZNA_WGRAC=tak" >> "$GITHUB_ENV"; exit 0; fi
+          lftp --env-password -u "$FTP_LOGIN" -p "$LFTP_PORT" "$LFTP_URL" -e "$LFTP_SET set cmd:fail-exit yes; $cmds bye"
+          echo "Stary WordPress przeniesiony do ${D}stary-wp/."
+          echo "MOZNA_WGRAC=tak" >> "$GITHUB_ENV"
+
+      # mirror -R bez --delete: niczego na serwerze nie usuwa, tylko dogrywa nowe i zmienione pliki.
+      - name: Wgraj stronę
+        if: ${{ env.MOZNA_WGRAC == 'tak' }}
+        run: |
+          [ "$PROBA" = "true" ] && DRY="--dry-run" || DRY=""
+          lftp --env-password -u "$FTP_LOGIN" -p "$LFTP_PORT" "$LFTP_URL" -e "$LFTP_SET set cmd:fail-exit yes;
+            mirror -R --verbose=1 --no-perms $DRY ./_wdroz/ '${CEL:-.}';
+            bye"
+          if [ -n "$DRY" ]; then echo "To była tylko próba – nic nie zostało wgrane."; else echo "Gotowe – https://gorskazatoka.pl/"; fi
