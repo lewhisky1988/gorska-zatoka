@@ -125,7 +125,7 @@ jobs:
           cmds="mkdir -p -f '${D}stary-wp';"
           for e in $lista; do
             case "$e" in
-              stary-wp|.well-known|cgi-bin) continue;;
+              stary-wp|.well-known|cgi-bin|google*.html) continue;;   # zostają (google*.html = weryfikacja Search Console)
               .htaccess*) cmds="$cmds mv '${D}$e' '${D}stary-wp/_wyl${e#.}.txt';";;   # wyłączone .htaccess WordPressa
               *) cmds="$cmds mv '${D}$e' '${D}stary-wp/$e';";;
             esac
