@@ -49,8 +49,10 @@ Linki prowadzą do folderów (`nasza-oferta/`), dlatego do podglądu na komputer
 
 ## Wdrożenie (automatyczne)
 
-Strona jest wgrywana przez SFTP na https://grzegorzlewicki.pl/gorskazatoka/ przez workflow
-„Wgraj Górską Zatokę” w repo **kd-planer** (tam są sekrety FTP). Folder docelowy leży obok planera.
-- Od razu po scaleniu PR: kd-planer → Actions → „Wgraj Górską Zatokę” → Run workflow.
-- Samo: co godzinę w ciągu dnia sprawdza, czy w `main` jest nowa wersja (plik `.wdrozona-wersja` na serwerze).
-Na serwerze nic nie jest usuwane. To repo musi być publiczne, żeby kd-planer mógł je pobrać.
+**gorskazatoka.pl (strona docelowa):** każde scalenie pull requesta do `main` wgrywa stronę na serwer gorskazatoka.pl
+(workflow `.github/workflows/wgraj-na-ftp.yml`, sekrety `FTP_SERWER`, `FTP_LOGIN`, `FTP_HASLO`, opcjonalnie `FTP_FOLDER` – domyślnie `public_html/`).
+Stary WordPress leży w `public_html/stary-wp/` (zablokowany w `.htaccess`). Plik `serwer/htaccess` trafia na serwer jako `.htaccess`.
+Ręcznie: Actions → „Wgraj stronę na FTP” → Run workflow (opcja „Tylko próba” niczego nie zmienia).
+
+**Podgląd na grzegorzlewicki.pl/gorskazatoka/:** workflow „Wgraj Górską Zatokę” w repo kd-planer (sekrety FTP stamtąd),
+strony jako index.php bez pamięci podręcznej serwera. Na serwerze nic nie jest usuwane.

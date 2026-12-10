@@ -1,0 +1,92 @@
+# Górska Zatoka – ustawienia serwera (Apache / LiteSpeed).
+# W repozytorium leży jako serwer/htaccess; przy wgrywaniu na gorskazatoka.pl trafia do public_html/.htaccess.
+
+DirectoryIndex index.html index.php
+AddDefaultCharset utf-8
+AddType image/svg+xml .svg
+AddType image/x-icon .ico
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteBase /
+
+# 0. Stary WordPress (public_html/stary-wp/) – tylko archiwum, niedostępny z internetu
+RewriteRule ^stary-wp(/.*)?$ - [F,L,NC]
+
+# 1. Jeden adres strony: https://gorskazatoka.pl (bez www, zawsze https)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L,NE]
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L,NE]
+
+# 2. /index.html i /podstrona/index.html -> adres bez index.html
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+RewriteRule ^(.*/)?index\.html$ /$1 [R=301,L]
+
+# 3. Stare adresy z WordPressa
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|tag|s|m|attachment_id)= [NC]
+RewriteRule ^(index\.php)?$ /? [R=301,L]
+RewriteRule ^index\.php/?$ / [R=301,L,NC]
+RewriteRule ^(wp-admin|wp-includes|wp-json|xmlrpc\.php|wp-login\.php|wp-cron\.php|wp-signup\.php|wp-trackback\.php|wp-comments-post\.php) - [G,L,NC]
+RewriteRule ^(feed|comments/feed|rss|atom)(/.*)?$ - [G,L,NC]
+RewriteRule ^.+/feed/?$ - [G,L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^wp-content/ / [R=301,L,NC]
+RewriteRule ^(category|tag|author|kategoria|tagi?)/ / [R=301,L,NC]
+RewriteRule ^(19|20)[0-9]{2}/ / [R=301,L]
+
+# Podstrony bez ukośnika na końcu -> z ukośnikiem (np. /kontakt -> /kontakt/)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^([a-z0-9-]+)$ /$1/ [R=301,L,NC]
+
+# Podobne stare adresy -> właściwe podstrony
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(oferta|domki|domek|cennik|noclegi|nocleg|apartamenty)(/.*)?$ /nasza-oferta/ [R=301,L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(galeria|gallery|zdjecia|foto)(/.*)?$ /galeria-zdjec/ [R=301,L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(atrakcje-w-okolicy|okolica|atrakcje-turystyczne)(/.*)?$ /atrakcje/ [R=301,L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(contact|rezerwacja|dojazd)(/.*)?$ /kontakt/ [R=301,L,NC]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(o-nas|start|home|strona-glowna)(/.*)?$ / [R=301,L,NC]
+</IfModule>
+
+# Kompresja
+<IfModule mod_brotli.c>
+AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/plain text/xml text/javascript application/xml application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml text/javascript application/xml application/javascript application/json image/svg+xml
+</IfModule>
+
+# Pamięć podręczna: HTML zawsze świeży; CSS/JS na rok (build.py dopisuje ?v=); zdjęcia na miesiąc
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresDefault "access plus 1 hour"
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType image/jpeg "access plus 1 month"
+ExpiresByType image/png "access plus 1 month"
+ExpiresByType image/svg+xml "access plus 1 month"
+ExpiresByType image/x-icon "access plus 1 month"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|php)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+FileETag MTime Size
