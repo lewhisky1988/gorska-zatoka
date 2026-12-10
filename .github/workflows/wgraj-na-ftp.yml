@@ -116,8 +116,8 @@ jobs:
             echo "MOZNA_WGRAC=tak" >> "$GITHUB_ENV"; exit 0
           fi
           if [ "$PRZENIES" != "true" ]; then
-            echo "::error::W katalogu strony nadal jest stary WordPress (wp-config.php). Uruchom ręcznie z zaznaczonym „Przenieś starego WordPressa”."
-            exit 1
+            echo "::warning::W katalogu strony nadal jest stary WordPress (wp-config.php) – nowej strony nie wgrywam. Uruchom ręcznie z zaznaczonym „Przenieś starego WordPressa”."
+            exit 0
           fi
           cmds="mkdir -p -f '${D}stary-wp';"
           for e in $lista; do
