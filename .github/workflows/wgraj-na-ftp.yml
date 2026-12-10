@@ -57,7 +57,7 @@ jobs:
       - name: Sprawdź JavaScript i strony
         run: |
           node --check js/main.js && node --check js/galeria-dane.js || { echo "::error::Błąd w JavaScript – nic nie zostało wgrane."; exit 1; }
-          for f in index.html nasza-oferta/index.html galeria-zdjec/index.html atrakcje/index.html kontakt/index.html serwer/htaccess; do
+          for f in index.html nasza-oferta/index.html galeria-zdjec/index.html atrakcje/index.html kontakt/index.html serwer/htaccess serwer/htaccess-stary-wp; do
             [ -s "$f" ] || { echo "::error::Brak pliku $f – nic nie zostało wgrane."; exit 1; }
           done
 
@@ -111,6 +111,9 @@ jobs:
           fi
           lista="$(printf '%s\n' "$lista" | sed 's#/$##; s#^.*/##' | grep -v '^\.\{1,2\}$' || true)"
           echo "Zawartość katalogu strony:"; printf '  %s\n' $lista
+          if printf '%s\n' "$lista" | grep -qx 'stary-wp' && [ "$PROBA" != "true" ]; then
+            lftp --env-password -u "$FTP_LOGIN" -p "$LFTP_PORT" "$LFTP_URL" -e "$LFTP_SET set cmd:fail-exit yes; put serwer/htaccess-stary-wp -o '${D}stary-wp/.htaccess'; bye" && echo "Blokada stary-wp/ odświeżona."
+          fi
           if ! printf '%s\n' "$lista" | grep -qx 'wp-config.php'; then
             echo "W katalogu strony nie ma WordPressa – można wgrywać."
             echo "MOZNA_WGRAC=tak" >> "$GITHUB_ENV"; exit 0
@@ -121,9 +124,14 @@ jobs:
           fi
           cmds="mkdir -p -f '${D}stary-wp';"
           for e in $lista; do
-            case "$e" in stary-wp|.well-known|cgi-bin) continue;; esac
-            cmds="$cmds mv '${D}$e' '${D}stary-wp/$e';"
+            case "$e" in
+              stary-wp|.well-known|cgi-bin) continue;;
+              .htaccess*) cmds="$cmds mv '${D}$e' '${D}stary-wp/_wyl${e#.}.txt';";;   # wyłączone .htaccess WordPressa
+              *) cmds="$cmds mv '${D}$e' '${D}stary-wp/$e';";;
+            esac
           done
+          # blokada całego archiwum (własny .htaccess – stary nie może jej znieść)
+          cmds="$cmds put serwer/htaccess-stary-wp -o '${D}stary-wp/.htaccess';"
           echo "Plan przeniesienia do ${D}stary-wp/:"; printf '%s\n' "$cmds" | tr ';' '\n' | sed '/^ *$/d; s/^ */  /'
           if [ "$PROBA" = "true" ]; then echo "To była tylko próba – nic nie zostało przeniesione."; echo "MOZNA_WGRAC=tak" >> "$GITHUB_ENV"; exit 0; fi
           lftp --env-password -u "$FTP_LOGIN" -p "$LFTP_PORT" "$LFTP_URL" -e "$LFTP_SET set cmd:fail-exit yes; $cmds bye"
