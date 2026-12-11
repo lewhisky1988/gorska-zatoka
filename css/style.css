@@ -89,9 +89,9 @@ p{margin:0 0 1em}
 .hero h1{max-width:12ch;margin-bottom:.35em}
 .hero-lead{max-width:440px;font-size:1.05rem;color:#ddd8cc;margin-bottom:2.2rem}
 .hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.hero-feats{display:flex;gap:40px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
-.hero-feats li{font-size:1.02rem;font-weight:500;line-height:1.35;color:#f1ece2;max-width:150px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
-.hero-feats svg{display:block;width:36px;height:36px;margin-bottom:12px;color:var(--accent-light)}
+.hero-feats{display:flex;gap:30px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.hero-feats li{font-size:1.18rem;font-weight:500;line-height:1.35;color:#f1ece2;max-width:158px;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.hero-feats svg{display:block;width:46px;height:46px;margin-bottom:12px;color:var(--accent-light)}
 .feat-card{display:flex;align-items:center;gap:16px;padding:12px 12px 12px 12px;border-radius:18px;background:rgba(30,22,4,.55);border:1px solid var(--line-2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);text-decoration:none;min-width:320px;transition:border-color .25s}
 .feat-card:hover{border-color:var(--cream)}
 .feat-card img{width:96px;height:68px;object-fit:cover;border-radius:12px}
@@ -301,8 +301,8 @@ p{margin:0 0 1em}
   .section{padding:46px 0}
   .hero-inner{padding:120px 0 24px}
   .hero-feats{gap:20px 24px}
-  .hero-feats li{max-width:44%;font-size:.98rem}
-  .hero-feats svg{width:32px;height:32px;margin-bottom:8px}
+  .hero-feats li{max-width:44%;font-size:1.08rem}
+  .hero-feats svg{width:38px;height:38px;margin-bottom:8px}
   .feat-card b{font-size:1.15rem}
   .feat-card img{width:84px;height:62px}
   .feat-card{min-width:0;width:100%}
